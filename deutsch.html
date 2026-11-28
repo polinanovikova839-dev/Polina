@@ -65,6 +65,58 @@ const words = [
  {type:'Partikeln & Konnektoren',de:'sogar · sobald · ganz · einfach · noch · gar nicht',ru:'даже · как только · совсем / вполне · просто · ещё · совсем не',examples:[['sogar','Sie hat sogar die schwierige Aufgabe geschafft.','Она справилась даже со сложной задачей.'],['sobald','Sobald ich Zeit habe, rufe ich dich an.','Как только у меня будет время, я тебе позвоню.'],['ganz','Das ist eigentlich ganz einfach.','Вообще-то это довольно просто.'],['einfach','Versuch es doch einfach noch einmal!','Ну просто попробуй ещё раз!'],['noch','Ich habe das Gerät noch nie benutzt.','Я ещё никогда не пользовалась этим прибором.'],['gar nicht','Das ist gar nicht so kompliziert.','Это совсем не так сложно.'],['doch · eigentlich','Du weißt doch, wie das eigentlich funktioniert.','Ты же знаешь, как это вообще-то работает.']]}
 ];
 
+// Conversational examples: natural collocations and varied adverbs, rather than
+// repeatedly placing "sogar" in otherwise unrelated sentences.
+const conversationalRevisions = [
+ ['Das neue Verfahren spart sogar viel Zeit.','Das neue Verfahren spart tatsächlich eine Menge Zeit.','Новый метод действительно экономит много времени.'],
+ ['Ich habe meinen Führerschein schon gemacht.','Ich habe vor Kurzem endlich meinen Führerschein gemacht.','Недавно я наконец получила водительские права.'],
+ ['Wir müssen heute besonders effizient arbeiten.','Heute müssen wir möglichst effizient arbeiten.','Сегодня нам нужно работать как можно эффективнее.'],
+ ['Das sparsame Auto ist sogar noch im Angebot.','Dieses sparsame Auto ist übrigens gerade im Angebot.','Кстати, этот экономичный автомобиль сейчас продаётся по акции.'],
+ ['Mit einem sparsamen Auto kann man sogar Geld sparen.','Mit einem sparsamen Auto kann man auf Dauer viel Geld sparen.','С экономичным автомобилем в долгосрочной перспективе можно сэкономить много денег.'],
+ ['Ich habe sogar ein neues Gerät gekauft.','Ich habe mir kürzlich ein neues Gerät gekauft.','Я недавно купила себе новый прибор.'],
+ ['Kaffee ist diese Woche sogar im Angebot.','Übrigens ist Kaffee diese Woche im Angebot.','Кстати, на этой неделе кофе продаётся по акции.'],
+ ['Gestern waren die Geräte noch im Angebot.','Letzte Woche waren die Geräte noch im Angebot.','На прошлой неделе приборы ещё продавались по акции.'],
+ ['Das würde sogar Sinn ergeben.','Das würde unter diesen Umständen durchaus Sinn ergeben.','При таких обстоятельствах это вполне имело бы смысл.'],
+ ['Der kleine Teufel ist eigentlich ganz lustig.','In dieser Geschichte ist der Teufel überraschend sympathisch.','В этой истории дьявол на удивление симпатичный.'],
+ ['Er hat mir sogar seine Hilfe geboten.','Er hat mir von sich aus seine Hilfe angeboten.','Он сам предложил мне помощь.'],
+ ['Sie hat uns sogar einen Ausflug vorgeschlagen.','Sie hat uns neulich einen Ausflug vorgeschlagen.','На днях она предложила нам поездку.'],
+ ['Er zählte die Geräte ganz genau.','Er zählte die Geräte vorsichtshalber noch einmal.','На всякий случай он пересчитал приборы ещё раз.'],
+ ['Ich habe es sogar zweimal versucht.','Ich habe es inzwischen mehrmals versucht.','К настоящему моменту я попробовала уже несколько раз.'],
+ ['Ein sparsamer Motor verbraucht weniger Kraftstoff.','Ein sparsamer Motor verbraucht deutlich weniger Kraftstoff.','Экономичный двигатель расходует заметно меньше топлива.'],
+ ['Das Konzert findet morgen im Park statt.','Das Konzert findet morgen wie geplant im Park statt.','Концерт состоится завтра в парке, как и планировалось.'],
+ ['Früher arbeitete sie sogar in einer Kita.','Früher hat sie übrigens in einer Kita gearbeitet.','Кстати, раньше она работала в детском саду.'],
+ ['Der Dieb klaute sogar meine Tasche.','Der Dieb klaute unbemerkt meine Tasche.','Вор незаметно украл мою сумку.'],
+ ['Die Pizzeria liefert sogar nachts Pizza.','Die Pizzeria liefert hier sogar mitten in der Nacht.','Здесь пиццерия доставляет заказы даже посреди ночи.'],
+ ['Die Firma lieferte die Geräte pünktlich.','Die Firma lieferte die Geräte zum Glück pünktlich.','К счастью, компания доставила приборы вовремя.'],
+ ['Ich habe zum Glück niemanden angesteckt.','Zum Glück habe ich niemanden angesteckt.','К счастью, я никого не заразила.'],
+ ['Das Treffen könnte auch online stattfinden.','Das Treffen könnte stattdessen auch online stattfinden.','Вместо этого встреча могла бы состояться онлайн.'],
+ ['Wir haben eine wirklich große Auswahl.','Wir haben hier eine ziemlich große Auswahl.','Здесь у нас довольно большой выбор.'],
+ ['Wir haben die Tür schon gesichert.','Wir haben die Tür vorsichtshalber zusätzlich gesichert.','На всякий случай мы дополнительно обезопасили дверь.'],
+ ['Wir haben eine tolle Aussicht auf die Berge.','Von unserem Balkon aus haben wir eine herrliche Aussicht auf die Berge.','С нашего балкона открывается великолепный вид на горы.'],
+ ['In den alten Rohren ist der Druck zu hoch.','In den alten Rohren ist der Wasserdruck offenbar zu hoch.','Похоже, в старых трубах слишком высокое давление воды.'],
+ ['Ein Rohrbruch hat die Straße überflutet.','Durch einen Rohrbruch wurde die Straße teilweise überflutet.','Из-за прорыва трубы улицу частично затопило.'],
+ ['Der Film baut langsam Spannung auf.','Der Film baut nach und nach Spannung auf.','Фильм постепенно нагнетает напряжение.'],
+ ['Die elektrische Spannung ist zu hoch.','Die elektrische Spannung ist hier offenbar zu hoch.','Похоже, здесь слишком высокое электрическое напряжение.'],
+ ['Die Ärztin versorgt gerade den Patienten.','Die Ärztin versorgt den Patienten draußen vor dem Gebäude.','Врач оказывает помощь пациенту снаружи, перед зданием.'],
+ ['Wir werden alle Gäste mit Essen versorgen.','Wir werden die Gäste vor Ort mit Essen versorgen.','Мы обеспечим гостей едой на месте.'],
+ ['Draußen ist es heute ziemlich frostig.','Draußen ist es heute ziemlich frostig.','На улице сегодня довольно морозно.']
+];
+for (const [before,after,translation] of conversationalRevisions) {
+  for (const word of words) for (const example of word.examples||[]) {
+    if(example[1]===before){example[1]=after;example[2]=translation;}
+  }
+}
+// Give place/direction and manner adverbs meaningful contexts within the existing vocabulary.
+words.find(w=>w.de.startsWith('das Gerät')).examples.push(
+ ['Lokaladverb · drinnen','Drinnen funktioniert das Gerät einwandfrei, draußen leider nicht.','В помещении прибор работает безупречно, а снаружи, к сожалению, нет.'],
+ ['Direktionaladverb · dahin','Stell das Gerät bitte wieder dahin, wo es vorher stand.','Поставь, пожалуйста, прибор обратно туда, где он стоял раньше.']
+);
+words.find(w=>w.de.startsWith('das Rohr')).examples.push(
+ ['Modaladverb · vorsichtig','Die Arbeiter haben das beschädigte Rohr vorsichtig ausgebaut.','Рабочие осторожно демонтировали повреждённую трубу.']
+);
+words.find(w=>w.de.startsWith('im Jahr 1997')).examples.push(
+ ['Temporaladverb · damals','Damals war vieles noch ganz anders.','Тогда многое было совсем иначе.']
+);
 const colors=['#AF52DE','#007AFF','#FF8E53','#4CD964','#FFCC00','#FF2D55','#5AC8FA','#5856D6'];
 const dark=new Set(['#FF8E53','#4CD964','#FFCC00','#5AC8FA']);
 const data=words.map(w=>({label:w.type+' · '+w.de.split(' – ')[0],cards:[{grammar:w.type,de:w.de,ru:w.ru,ipa:w.ipa,note:w.rule,speech:w.speech},...(w.examples||[]).map(e=>({grammar:e[0],de:e[1],ru:e[2]}))]}));
