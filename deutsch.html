@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111111">
+<title>Polina — Deutsch</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: #111;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+#feed {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.week-title {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0.5rem 0.3rem;
+}
+
+.week-subtitle {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+}
+
+.block {
+  width: 100%;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.block-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 8px;
+  padding-left: 5px;
+}
+
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.carousel-track, .fs-track {
+  display: flex;
+  transition: transform 0.28s ease;
+  will-change: transform;
+}
+
+.card {
+  min-width: 100%;
+  border-radius: 20px;
+  padding: 1.5rem;
+  min-height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card-content {
+  width: 100%;
+}
+
+.grammar {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 14px;
+}
+
+.german {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.russian {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 14px;
+  opacity: 0.85;
+}
+
+.ipa {
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 9px;
+  opacity: 0.8;
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 12px;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.audio-btn {
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.12);
+  color: inherit;
+  width: 42px;
+  height: 42px;
+  font-size: 19px;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.audio-btn:active {
+  background: rgba(0,0,0,0.25);
+}
+
+.bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.nav-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dots, .fs-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dot, .fs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: all 0.22s;
+}
+
+.dot.active, .fs-dot.active {
+  width: 16px;
+  border-radius: 3px;
+  background: white;
+}
+
+.progress, .fs-progress {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+.tap-hint {
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  margin-top: 0.3rem;
+  letter-spacing: 0.06em;
+}
+
+#fullscreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #111;
+  z-index: 100;
+  flex-direction: column;
+}
+
+#fullscreen.active {
+  display: flex;
+}
+
+.fs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  flex-shrink: 0;
+}
+
+.fs-topbar-btn {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fs-block-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  flex: 1;
+  padding: 0 8px;
+}
+
+.fs-carousel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 0.5rem;
+}
+
+.fs-track {
+  height: 100%;
+}
+
+.fs-card {
+  min-width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.fs-card .german {
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.fs-card .russian {
+  font-size: 19px;
+  margin-top: 22px;
+}
+
+.fs-card .grammar {
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.fs-card .ipa {
+  font-size: 18px;
+}
+
+.fs-card .note {
+  font-size: 14px;
+}
+
+.fs-card .audio-btn {
+  width: 54px;
+  height: 54px;
+  font-size: 24px;
+  margin-top: 26px;
+}
+
+.fs-bottombar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0.8rem 1rem;
+  flex-shrink: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="feed"></div>
+
+<div id="fullscreen">
+
+  <div class="fs-topbar">
+    <button class="fs-topbar-btn"
+      onclick="exitFullscreen()">← Back</button>
+
+    <div class="fs-block-label" id="fs-label"></div>
+
+    <button class="fs-topbar-btn"
+      onclick="fsNextBlock()">Next →</button>
+  </div>
+
+  <div class="fs-carousel">
+    <div class="fs-track" id="fs-track"></div>
+  </div>
+
+  <div class="fs-bottombar">
+    <button class="nav-btn" onclick="fsSlide(-1)">←</button>
+    <div class="fs-dots" id="fs-dots"></div>
+    <span class="fs-progress" id="fs-prog"></span>
+    <button class="nav-btn" onclick="fsSlide(1)">→</button>
+  </div>
+
+</div>
+
+<script>
+
+const palette = [
+  "#AF52DE",
+  "#007AFF",
+  "#FF8E53",
+  "#4CD964",
+  "#FFCC00",
+  "#FF2D55",
+  "#5AC8FA",
+  "#5856D6"
+];
+
+const data = [
+
+  {
+    label: "01 · Verben · bedienen",
+    cards: [
+
+      {
+        grammar: "Grundformen",
+        de: "bedienen – bediente – hat bedient",
+        ru: "Обслуживать; управлять прибором.",
+        note: "Rektion: jemanden / etwas bedienen (+ Akk.)"
+      },
+
+      {
+        grammar: "Präsens",
+        de: "Ich kann dieses Gerät schon selbstständig bedienen.",
+        ru: "Я уже умею самостоятельно управлять этим прибором."
+      },
+
+      {
+        grammar: "Perfekt",
+        de: "Ich habe dieses Gerät noch nie bedient.",
+        ru: "Я ещё никогда не пользовалась этим прибором."
+      },
+
+      {
+        grammar: "Präteritum",
+        de: "Früher bediente sie sogar große Maschinen.",
+        ru: "Раньше она управляла даже большими машинами."
+      },
+
+      {
+        grammar: "Futur I",
+        de: "Sobald ich mehr Erfahrung habe, werde ich das Gerät selbstständig bedienen.",
+        ru: "Как только у меня будет больше опыта, я буду самостоятельно управлять прибором."
+      },
+
+      {
+        grammar: "Konjunktiv II",
+        de: "An deiner Stelle würde ich dieses Gerät gar nicht bedienen.",
+        ru: "На твоём месте я бы вообще не пользовалась этим прибором."
+      }
+
+    ]
+  },
+
+  {
+    label: "02 · Nomen · das Gerät",
+    cards: [
+
+      {
+        grammar: "Neutrum · Singular und Plural",
+        de: "das Gerät – die Geräte",
+        ipa: "[ɡəˈʁɛːt] – [ɡəˈʁɛːtə]",
+        ru: "Прибор, устройство, аппарат.",
+        speech: "das Gerät. die Geräte."
+      },
+
+      {
+        grammar: "Nominativ",
+        de: "Das neue Gerät ist ganz einfach zu bedienen.",
+        ru: "Новым прибором очень легко управлять."
+      },
+
+      {
+        grammar: "Akkusativ",
+        de: "Ich habe sogar ein neues Gerät gekauft.",
+        ru: "Я даже купила новый прибор."
+      },
+
+      {
+        grammar: "Dativ",
+        de: "Mit diesem neuen Gerät geht alles viel schneller.",
+        ru: "С этим новым прибором всё происходит гораздо быстрее."
+      },
+
+      {
+        grammar: "Genitiv",
+        de: "Die Bedienung des neuen Geräts ist gar nicht kompliziert.",
+        ru: "Управление новым прибором совсем не сложное."
+      },
+
+      {
+        grammar: "Plural · Akkusativ",
+        de: "Bitte schalten Sie alle elektronischen Geräte aus.",
+        ru: "Пожалуйста, выключите все электронные приборы."
+      }
+
+    ]
+  },
+
+  {
+    label: "03 · Adjektive · sparsam",
+    cards: [
+
+      {
+        grammar: "Steigerungsformen",
+        de: "sparsam – sparsamer – am sparsamsten",
+        ru: "Экономный, бережливый."
+      },
+
+      {
+        grammar: "Maskulin · Nominativ",
+        de: "Ein sparsamer Motor verbraucht weniger Kraftstoff.",
+        ru: "Экономичный двигатель расходует меньше топлива."
+      },
+
+      {
+        grammar: "Feminin · Nominativ",
+        de: "Eine sparsame Waschmaschine lohnt sich wirklich.",
+        ru: "Экономичная стиральная машина действительно оправдывает себя."
+      },
+
+      {
+        grammar: "Neutrum · Nominativ",
+        de: "Das sparsame Auto ist sogar noch im Angebot.",
+        ru: "Экономичный автомобиль даже всё ещё продаётся по акции."
+      },
+
+      {
+        grammar: "Maskulin · Akkusativ",
+        de: "Ich möchte einen sparsamen Motor kaufen.",
+        ru: "Я хотела бы купить экономичный двигатель."
+      },
+
+      {
+        grammar: "Neutrum · Dativ",
+        de: "Mit einem sparsamen Auto kann man viel Geld sparen.",
+        ru: "С экономичным автомобилем можно сэкономить много денег."
+      },
+
+      {
+        grammar: "Neutrum · Genitiv",
+        de: "Der Vorteil eines sparsamen Autos ist der geringe Verbrauch.",
+        ru: "Преимущество экономичного автомобиля — низкий расход топлива."
+      },
+
+      {
+        grammar: "Plural · ohne Artikel",
+        de: "Sparsame Geräte sind langfristig oft günstiger.",
+        ru: "Экономичные приборы в долгосрочной перспективе часто обходятся дешевле."
+      }
+
+    ]
+  },
+
+  {
+    label: "04 · Verben · bitten",
+    cards: [
+
+      {
+        grammar: "Grundformen",
+        de: "bitten – bat – hat gebeten",
+        ru: "Просить.",
+        note: "jemanden (+ Akk.) um etwas (+ Akk.) bitten"
+      },
+
+      {
+        grammar: "Präsens",
+        de: "Ich bitte dich einfach um ein bisschen Geduld.",
+        ru: "Я просто прошу тебя немного потерпеть."
+      },
+
+      {
+        grammar: "Perfekt",
+        de: "Ich habe ihn schon mehrmals um Hilfe gebeten.",
+        ru: "Я уже несколько раз просила его о помощи."
+      },
+
+      {
+        grammar: "Präteritum",
+        de: "Sie bat mich damals um Unterstützung.",
+        ru: "Тогда она попросила меня о поддержке."
+      },
+
+      {
+        grammar: "Futur I",
+        de: "Sobald ich ihn sehe, werde ich ihn um Hilfe bitten.",
+        ru: "Как только я его увижу, я попрошу его о помощи."
+      },
+
+      {
+        grammar: "Konjunktiv II",
+        de: "Ich würde dich gerne um einen kleinen Gefallen bitten.",
+        ru: "Я хотела бы попросить тебя о небольшой услуге."
+      }
+
+    ]
+  },
+
+  {
+    label: "05 · Redewendungen · Wert legen",
+    cards: [
+
+      {
+        grammar: "Redewendung",
+        de: "großen Wert auf etwas legen",
+        ru: "Придавать большое значение чему-либо.",
+        note: "auf + Akkusativ"
+      },
+
+      {
+        grammar: "Präsens",
+        de: "Ich lege großen Wert auf Pünktlichkeit.",
+        ru: "Я придаю большое значение пунктуальности."
+      },
+
+      {
+        grammar: "Perfekt",
+        de: "Ich habe schon immer großen Wert auf Qualität gelegt.",
+        ru: "Я всегда придавала большое значение качеству."
+      },
+
+      {
+        grammar: "Präteritum",
+        de: "Mein früherer Chef legte besonders großen Wert auf Effizienz.",
+        ru: "Мой бывший начальник придавал особенно большое значение эффективности."
+      },
+
+      {
+        grammar: "Futur I",
+        de: "In Zukunft werde ich noch mehr Wert darauf legen.",
+        ru: "В будущем я буду придавать этому ещё большее значение."
+      },
+
+      {
+        grammar: "Konjunktiv II",
+        de: "An deiner Stelle würde ich darauf mehr Wert legen.",
+        ru: "На твоём месте я бы придавала этому большее значение."
+      },
+
+      {
+        grammar: "darauf + Infinitiv",
+        de: "Ich lege großen Wert darauf, effizient zu arbeiten.",
+        ru: "Я придаю большое значение тому, чтобы работать эффективно."
+      }
+
+    ]
+  },
+
+  {
+    label: "06 · Konnektoren · sobald",
+    cards: [
+
+      {
+        grammar: "Konjunktion",
+        de: "sobald",
+        ru: "Как только.",
+        note: "Nebensatz: глагол в конце придаточного предложения."
+      },
+
+      {
+        grammar: "Präsens",
+        de: "Sobald ich zu Hause bin, rufe ich dich an.",
+        ru: "Как только я буду дома, я тебе позвоню."
+      },
+
+      {
+        grammar: "Perfekt im Nebensatz",
+        de: "Sobald ich die Arbeit beendet habe, gehe ich spazieren.",
+        ru: "Как только я закончу работу, я пойду гулять."
+      },
+
+      {
+        grammar: "Futur I",
+        de: "Sobald ich wieder gesund bin, werde ich irgendwohin fahren.",
+        ru: "Как только я выздоровею, я куда-нибудь поеду."
+      }
+
+    ]
+  }
+
+];
+
+
+// ===== AUDIO =====
+
+function speak(bi, ci, event) {
+
+  event.stopPropagation();
+
+  if (!("speechSynthesis" in window)) {
+    alert("Audio wird von diesem Browser nicht unterstützt.");
+    return;
+  }
+
+  const card = data[bi].cards[ci];
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(
+    card.speech || card.de
+  );
+
+  speech.lang = "de-DE";
+  speech.rate = 0.85;
+  speech.pitch = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  const voice =
+    voices.find(v => v.lang === "de-DE") ||
+    voices.find(v => v.lang.startsWith("de"));
+
+  if (voice) speech.voice = voice;
+
+  window.speechSynthesis.speak(speech);
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+}
+
+
+// ===== CARD TEMPLATE =====
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[ch]);
+}
+
+function cardHTML(card, bi, ci, fullscreen = false) {
+
+  const bg = palette[ci % palette.length];
+
+  const darkColors = [
+    "#FFCC00",
+    "#5AC8FA",
+    "#4CD964",
+    "#FF8E53"
+  ];
+
+  const color = darkColors.includes(bg)
+    ? "#1a1a1a"
+    : "#ffffff";
+
+  return `
+    <div class="${fullscreen ? 'fs-card' : 'card'}"
+         style="background:${bg};color:${color}">
+
+      <div class="card-content">
+
+        <div class="grammar">
+          ${escapeHtml(card.grammar)}
+        </div>
+
+        <div class="german" lang="de">
+          ${escapeHtml(card.de)}
+        </div>
+
+        ${card.ipa
+          ? `<div class="ipa">${escapeHtml(card.ipa)}</div>`
+          : ""}
+
+        <div class="russian" lang="ru">
+          ${escapeHtml(card.ru)}
+        </div>
+
+        ${card.note
+          ? `<div class="note">${escapeHtml(card.note)}</div>`
+          : ""}
+
+        <button class="audio-btn"
+          aria-label="Deutsch vorlesen"
+          onclick="speak(${bi},${ci},event)">🔊</button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+
+// ===== STATE =====
+
+const pState = data.map(() => 0);
+
+let fsBlock = 0;
+let fsCard = 0;
+let isFullscreen = false;
+
+
+// ===== PORTRAIT FEED =====
+
+function buildPortrait() {
+
+  const feed = document.getElementById("feed");
+
+  feed.innerHTML = `
+    <div class="week-title">
+      Deutsch · Woche 1
+      <div class="week-subtitle">
+        Persönlicher Wortschatz · B2
+      </div>
+    </div>
+  `;
+
+  data.forEach((block, bi) => {
+
+    const el = document.createElement("div");
+
+    el.className = "block";
+    el.id = `block-${bi}`;
+
+    el.innerHTML = `
+
+      <div class="block-title">
+        ${escapeHtml(block.label)}
+      </div>
+
+      <div class="carousel">
+
+        <div class="carousel-track" id="track-${bi}">
+
+          ${block.cards.map((c, ci) =>
+            cardHTML(c, bi, ci)
+          ).join("")}
+
+        </div>
+
+      </div>
+
+      <div class="bottom-row">
+
+        <button class="nav-btn"
+          onclick="pSlide(${bi},-1)">←</button>
+
+        <div class="dots" id="pdots-${bi}"></div>
+
+        <span class="progress" id="pprog-${bi}"></span>
+
+        <button class="nav-btn"
+          onclick="pSlide(${bi},1)">→</button>
+
+      </div>
+
+      <div class="tap-hint">tap to expand</div>
+    `;
+
+    el.querySelector(".carousel")
+      .addEventListener("click", () => openFullscreen(bi));
+
+    feed.appendChild(el);
+
+    pUpdateDots(bi);
+  });
+}
+
+function pSlide(bi, dir) {
+
+  const count = data[bi].cards.length;
+
+  pState[bi] = (pState[bi] + dir + count) % count;
+
+  document.getElementById(`track-${bi}`)
+    .style.transform = `translateX(-${pState[bi]*100}%)`;
+
+  pUpdateDots(bi);
+}
+
+function pUpdateDots(bi) {
+
+  document.getElementById(`pdots-${bi}`).innerHTML =
+    data[bi].cards.map((_, i) =>
+      `<div class="dot ${i===pState[bi]?'active':''}"></div>`
+    ).join("");
+
+  document.getElementById(`pprog-${bi}`).textContent =
+    `${pState[bi]+1}/${data[bi].cards.length}`;
+}
+
+
+// ===== FULLSCREEN =====
+
+function openFullscreen(bi) {
+
+  fsBlock = bi;
+  fsCard = pState[bi];
+
+  renderFsCards();
+
+  document.getElementById("fullscreen")
+    .classList.add("active");
+
+  document.getElementById("feed").style.display = "none";
+
+  isFullscreen = true;
+}
+
+function exitFullscreen() {
+
+  pState[fsBlock] = fsCard;
+
+  document.getElementById(`track-${fsBlock}`)
+    .style.transform = `translateX(-${fsCard*100}%)`;
+
+  pUpdateDots(fsBlock);
+
+  document.getElementById("fullscreen")
+    .classList.remove("active");
+
+  document.getElementById("feed").style.display = "flex";
+
+  isFullscreen = false;
+
+  setTimeout(() => {
+
+    document.getElementById(`block-${fsBlock}`)
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+  }, 100);
+}
+
+function fsNextBlock() {
+
+  pState[fsBlock] = fsCard;
+
+  fsBlock = (fsBlock + 1) % data.length;
+  fsCard = 0;
+
+  renderFsCards();
+}
+
+function renderFsCards() {
+
+  const track = document.getElementById("fs-track");
+  const block = data[fsBlock];
+
+  track.innerHTML = block.cards.map((c, ci) =>
+    cardHTML(c, fsBlock, ci, true)
+  ).join("");
+
+  track.style.transition = "none";
+
+  track.style.transform = `translateX(-${fsCard*100}%)`;
+
+  setTimeout(() => {
+    track.style.transition = "transform 0.28s ease";
+  }, 10);
+
+  document.getElementById("fs-label").textContent =
+    block.label;
+
+  fsUpdateDots();
+}
+
+function fsSlide(dir) {
+
+  const count = data[fsBlock].cards.length;
+
+  fsCard = (fsCard + dir + count) % count;
+
+  document.getElementById("fs-track")
+    .style.transform = `translateX(-${fsCard*100}%)`;
+
+  fsUpdateDots();
+}
+
+function fsUpdateDots() {
+
+  document.getElementById("fs-dots").innerHTML =
+    data[fsBlock].cards.map((_, i) =>
+      `<div class="fs-dot ${i===fsCard?'active':''}"></div>`
+    ).join("");
+
+  document.getElementById("fs-prog").textContent =
+    `${fsCard+1}/${data[fsBlock].cards.length}`;
+}
+
+
+// ===== TOUCH SWIPE =====
+
+let tx = 0;
+let ty = 0;
+let touchBi = null;
+let lastSwipe = 0;
+
+document.addEventListener("touchstart", e => {
+
+  tx = e.touches[0].clientX;
+  ty = e.touches[0].clientY;
+
+  const block = e.target.closest(".block");
+
+  touchBi = block
+    ? Number(block.id.split("-")[1])
+    : null;
+
+}, { passive: true });
+
+document.addEventListener("touchend", e => {
+
+  const dx = tx - e.changedTouches[0].clientX;
+  const dy = e.changedTouches[0].clientY - ty;
+
+  const adx = Math.abs(dx);
+  const ady = Math.abs(dy);
+
+  if (isFullscreen) {
+
+    if (dy > 80 && ady > adx) {
+      lastSwipe = Date.now();
+      exitFullscreen();
+      return;
+    }
+
+    if (adx > 40 && adx > ady) {
+      lastSwipe = Date.now();
+      fsSlide(dx > 0 ? 1 : -1);
+    }
+
+  } else {
+
+    if (adx > 40 && adx > ady && touchBi !== null) {
+      lastSwipe = Date.now();
+      pSlide(touchBi, dx > 0 ? 1 : -1);
+    }
+
+  }
+
+}, { passive: true });
+
+document.addEventListener("click", e => {
+
+  if (Date.now() - lastSwipe < 350) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+
+}, true);
+
+
+// ===== KEYBOARD =====
+
+document.addEventListener("keydown", e => {
+
+  if (!isFullscreen) return;
+
+  if (e.key === "ArrowRight") fsSlide(1);
+  if (e.key === "ArrowLeft") fsSlide(-1);
+  if (e.key === "Escape") exitFullscreen();
+
+});
+
+
+// ===== INIT =====
+
+buildPortrait();
+
+</script>
+</body>
+</html>
